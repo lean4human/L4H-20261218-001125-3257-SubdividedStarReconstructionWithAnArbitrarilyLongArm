@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "779a5c271e62aad268ca8e2ed2534b1700f5acb5605f999d6963716086ab6644",
-      "source": {
-        "revision": "d194bb4a8000d7b0788c5b21dca4f10520db019d",
-        "path": "README.md",
-        "sha256": "2b52ac19a66b4492bb9015953564163307489bcebdd5a195ad82aa8de837d688",
-        "authors": [
-          "Antoine Dailly",
-          "Tuomo Lehtilä"
-        ],
-        "locator": "Reconstructing graphs with subgraph compositions, arXiv 2504.00169v1, Section 6, p. 28, ordinary reconstruction part of the question about subdivided stars. See Definitions 1 and 2 and Section 1.3.",
-        "prior_credit": "Dailly and Lehtilä posed the question. Trureturing proves pointwise uniqueness from the composition multiset when the second arm has length four and the third has length seven plus any nonnegative multiple of twenty. The identity graph isomorphism then preserves the two labelings."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an integer $k>1$ such that for every nonnegative integer $B$ there is an integer $\\ell>B$ for which the subdivided star $S_{1,k,\\ell}$ is reconstructable from its full subgraph composition multiset?\n\nFor each such $\\ell$, reconstructability means that for every finite alphabet $\\Sigma$ with at least two symbols, any two vertex labelings $\\lambda_1,\\lambda_2$ of the fixed graph $G=S_{1,k,\\ell}$ with equal composition multisets admit a graph isomorphism $\\varphi\\colon G\\to G$ satisfying $\\lambda_1(v)=\\lambda_2(\\varphi(v))$ at every vertex $v$.",
@@ -36,7 +23,44 @@
           "title": "具有任意长臂的细分星能否由组成多重集重构",
           "value": "形式化命题固定第二条臂的长度，并要求第三条臂的适用长度超过任意给定上界。它保留每种组成的重数，也保留原题用图同构比较标记的准则。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The bound can be zero and its inequality is strict. Both k and ell are positive in the admitted graph, and k is at least two. The target allows equal arm lengths when the inequalities permit them. A two-symbol alphabet is included, symbols may be unused, and singleton vertex sets and the whole graph contribute to the multiset.",
+        "correspondence": {
+          "conclusion": "There is a graph automorphism of that fixed subdivided star carrying each vertex with its label in the first labeling to a vertex with the same label in the second labeling.",
+          "correspondence": "The natural quantifiers express the admissible integer lengths and bounds. The option of a finite tagged arm index realizes the center and the three disjoint arms. Fin q represents any alphabet of q symbols by a common bijection. Filtering the finite powerset by induced connectivity and mapping without deduplication gives Definition 1. Definition 2 in equality-implies-isomorphism form gives the last two lines of the target.",
+          "definitions": "Definition 1 on page 3 gives one symbol-count vector per connected induced vertex set in the full multiset. Definition 2 on page 3 compares labelings of the same underlying graph up to labeled graph isomorphism. Section 1.3 on page 4 counts arm lengths by the vertices in the attached paths.",
+          "hypotheses": "Choose a natural k greater than one. For every natural bound, choose a larger natural ell. For each such graph take any common finite alphabet of size at least two and any two total vertex labelings with equal full composition multisets.",
+          "reviewer": "site-review-0H4ToLSlrTSabAevAOIXNh2vEI6r-qB85XDF2pEfIGg",
+          "scope": "The admitted question is the ordinary full-multiset reading of Section 6 with one fixed k and an unbounded set of successful ell. The parenthetical sum question is independent. Definition 1 prints a single vector summed over sizes, whereas the proof of Theorem 21 uses the individually indexed size vectors.",
+          "source_statement": "Page 28, Section 6, of Dailly and Lehtilä's arXiv version one asks whether another subdivided star with arms of lengths one, k and ell for k greater than one is reconstructable when ell can be large. The frozen README makes the ordinary reading precise by asking for one fixed k with successful ell beyond every bound."
+        },
+        "dependencies": "The source comparison uses Section 6, Definitions 1 and 2, Section 1.3, and the proof of Theorem 21 in arXiv:2504.00169v1. The registered prior solution is Trureturing revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d, LiteralSum.lean lines 124–170 for the full multiset and injectivity. The frozen Lean proposition defines its own graph and observation using Mathlib and has no dependency on that prior solution.",
+        "domains": "The underlying graph is a finite simple tree on one center and three arms. The vertex domain is the option of the disjoint union of the three finite arm position sets. Each label is an element of a common alphabet Fin q, and each composition is a natural count for every alphabet symbol.",
+        "evidence": {
+          "audit_sha256": "cfa69513f4c34ea8f138960bd65ef43e97ae9fa1a4d8a2729cc717f17f0c2fe3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "92390296412ba38cc93e5ddc637882e78eb1c23a121767ff43008dce2809a74c"
+        },
+        "nonvacuity": "The graphs have three nonempty arms. Every allowed alphabet has total labelings, and equal labelings meet the multiset premise. For the substantive existence claim the prior solution takes k equal to four and, for any bound B, takes m equal to B and ell equal to 20m + 7. Pinned upstream injectivity yields equality of labels on that graph and hence the identity isomorphism.",
+        "preparer": "site-publication-d194bb4a8000d7b0788c5b21dca4f10520db019d",
+        "reviewer": "site-review-0H4ToLSlrTSabAevAOIXNh2vEI6r-qB85XDF2pEfIGg",
+        "source_sha256": "2b52ac19a66b4492bb9015953564163307489bcebdd5a195ad82aa8de837d688",
+        "target_digest": "779a5c271e62aad268ca8e2ed2534b1700f5acb5605f999d6963716086ab6644"
+      },
+      "source": {
+        "authors": [
+          "Antoine Dailly",
+          "Tuomo Lehtilä"
+        ],
+        "locator": "Reconstructing graphs with subgraph compositions, arXiv 2504.00169v1, Section 6, p. 28, ordinary reconstruction part of the question about subdivided stars. See Definitions 1 and 2 and Section 1.3.",
+        "path": "README.md",
+        "prior_credit": "Dailly and Lehtilä posed the question. Trureturing proves pointwise uniqueness from the composition multiset when the second arm has length four and the third has length seven plus any nonnegative multiple of twenty. The identity graph isomorphism then preserves the two labelings.",
+        "revision": "d194bb4a8000d7b0788c5b21dca4f10520db019d",
+        "sha256": "2b52ac19a66b4492bb9015953564163307489bcebdd5a195ad82aa8de837d688"
+      },
+      "state": "ready",
+      "target_digest": "779a5c271e62aad268ca8e2ed2534b1700f5acb5605f999d6963716086ab6644"
     }
   }
 }

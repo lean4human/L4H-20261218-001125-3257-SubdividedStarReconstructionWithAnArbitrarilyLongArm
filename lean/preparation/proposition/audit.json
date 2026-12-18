@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Bound zero is included. Length equality with the bound fails the strict inequality. The condition also permits gaps between successful lengths.",
+      "clause": "unbounded-long-arm",
+      "conclusion": "One fixed second arm length admits arbitrarily large third arm lengths at which the ordinary reconstruction property holds.",
+      "definitions": "An unbounded set of successful third arm lengths is expressed by existence of a successful ell strictly greater than each bound.",
+      "dependencies": "Page 28, Section 6, supplies the informal large-arm question. The frozen README supplies the explicit fixed-k reading. The pinned injectivity theorem in lines 165–170 supplies the prior witness family.",
+      "hypotheses": "The second arm length is greater than one and the chosen third arm length is greater than the current bound.",
+      "nonvacuity": "Choose k equal to four and m equal to the bound. Then ell equal to 20m + 7 exceeds the bound, including at bound zero.",
+      "quantifiers": "The outer existential selects one natural k. Each natural bound can then receive its own natural ell. The alphabet and both labelings are universally quantified after ell is chosen.",
+      "scope_and_credit": "This is the ordinary existential reading of Dailly and Lehtilä's question. Trureturing supplies the arithmetic progression of successful lengths.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The arm of length one attaches at its only vertex. Distinct tags keep arms disjoint even when lengths coincide. There are no loops or edges between two different arms.",
+      "clause": "subdivided-star",
+      "conclusion": "The graph is S with arm lengths one, k and ell as described by the paper's notation.",
+      "definitions": "None is the center. A tagged pair gives the arm and a zero-based position in its path. The center is adjacent to position zero on each arm. Other edges join consecutive positions on the same arm.",
+      "dependencies": "Page 4, Section 1.3, identifies lengths as the numbers of vertices on paths attached to the center. Target.lean lines 11–33 give the graph and line 40 supplies the lengths.",
+      "hypotheses": "The three path lengths are one, k and ell. Finite indices impose the endpoint bounds.",
+      "nonvacuity": "The three lengths used by the target are positive, so the center has exactly three neighbors and every arm reaches the center.",
+      "quantifiers": "The construction applies to each selected k and ell through the length vector at Target.lean line 40.",
+      "scope_and_credit": "This is the graph family in the source question. The prior solution chooses a specific subfamily within it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest allowed alphabet has two symbols. Constant labelings and labelings that leave some symbols unused satisfy the domain.",
+      "clause": "labeling-domain",
+      "conclusion": "The target tests every pair of labelings from every finite alphabet allowed by Definition 1. Common renaming preserves equality of observations and the label equation.",
+      "definitions": "A total function gives one symbol per vertex. Choosing a bijection from a q-element alphabet to Fin q applies the same change of symbol names to both functions.",
+      "dependencies": "Definition 1 on page 3 specifies labeling into an alphabet of size at least two.",
+      "hypotheses": "The alphabet is finite and common to both labelings. There is no condition that a symbol occur.",
+      "nonvacuity": "Every admissible graph admits a constant labeling and distinct labelings using two symbols.",
+      "quantifiers": "For every q at least two the target ranges over all ordered pairs of functions from the common vertex set to Fin q.",
+      "scope_and_credit": "The paper defines the alphabet parameter. Trureturing's full-multiset theorem uses an arbitrary finite symbol type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty induced subgraph is excluded. Every singleton is connected. The whole subdivided star is connected, so it contributes its full count vector.",
+      "clause": "full-composition-multiset",
+      "conclusion": "The compared datum is exactly Definition 1's full composition multiset, with all orders and all repetitions.",
+      "definitions": "The finite powerset enumerates each subset once. Connected includes nonemptiness. Taking the finset's underlying multiset and mapping to count functions keeps multiplicity when different subsets give the same vector.",
+      "dependencies": "Definition 1 on page 3 and the composition multiset at pinned LiteralSum.lean lines 124–134 agree with the frozen definition. Pinned lines 149–162 recover each order sum by filtering vectors by their total count.",
+      "hypotheses": "The graph and alphabet are fixed while the two labelings are compared. Equality of the resulting multisets is the premise.",
+      "nonvacuity": "For a constant labeling, distinct singleton sets give repeated copies of the same one-symbol vector, confirming the role of multiplicity.",
+      "quantifiers": "For every finite vertex subset the filter tests connectivity of the subgraph induced on that subset. For every symbol the map sums one for each occurrence.",
+      "scope_and_credit": "The definition belongs to the paper. The pinned theorem uses the per-size recovery of sums to establish ordinary reconstruction. The printed sum collision involves different data.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For equal functions the identity works. Equal-length arms may admit a swap, which the isomorphism quantifier can express. The condition checks exact symbol equality.",
+      "clause": "label-preserving-isomorphism",
+      "conclusion": "The labelings are isomorphic as labeled graphs. This is the contrapositive of Definition 2's separation of every pair of nonisomorphic labelings.",
+      "definitions": "A SimpleGraph.Iso is a bijection preserving and reflecting adjacency. The equation compares the original label at v with the second labeling at its image, using the same symbol.",
+      "dependencies": "Definition 2 on page 3 and Target.lean lines 42–46 supply the criterion. Pinned LiteralSum.lean lines 165–170 give the stronger pointwise uniqueness used for the witness family.",
+      "hypotheses": "Both labelings are on the same fixed graph and have equal observations.",
+      "nonvacuity": "Pinned full-multiset injectivity gives equality of the two label functions for the selected family. Substituting this equality into the equation with the identity satisfies it at every vertex.",
+      "quantifiers": "For each pair with equal full multisets there exists a graph isomorphism from the spider to itself. The label equation must hold at every vertex.",
+      "scope_and_credit": "The target retains Dailly and Lehtilä's isomorphism criterion. Pointwise uniqueness on the chosen subfamily is Trureturing's prior result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "92390296412ba38cc93e5ddc637882e78eb1c23a121767ff43008dce2809a74c",
+  "repository": "lean4human/L4H-20261218-001125-3257-SubdividedStarReconstructionWithAnArbitrarilyLongArm",
+  "reviewer_operation": "site-review-0H4ToLSlrTSabAevAOIXNh2vEI6r-qB85XDF2pEfIGg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 6 on page 28 follows the discussion of the family with two arms of length one and asks whether another family can reconstruct with a large third arm. The paper phrases that question informally. The frozen README selects the ordinary case and makes the intended unboundedness explicit with one fixed k greater than one and a suitable ell beyond each bound. Definitions 1 and 2 and the notation on page 4 account for the remaining mathematical content. Definition 1 prints the single vector S obtained by adding the size vectors. The proof of Theorem 21, including its separate uses of S2 and S3, uses the family indexed by size. These readings have different consequences. Pinned LiteralSum.lean lines 149–170 recover each size sum from the full multiset and prove full-multiset injectivity on the family with k equal to four and ell equal to 20m + 7. Lines 220–291 give binary labelings with their sole first symbol at distances one and ell minus ten for m at least one. Both positions give first-coordinate total 11 times ell, the second-coordinate total then agrees, and the two labelings admit no label-preserving automorphism. The pinned collision concerns the single summed vector on that family. A direct count also checks the printed reading for arbitrary fixed k. At distance p on the long arm, there are p choices of the left endpoint of a connected interval through that vertex that avoids the center. For sets containing the center, there are C = 2(k + 1) choices of prefixes on the other arms. In both cases there are ell - p + 1 choices for the far endpoint. Thus a sole first symbol contributes (p + C)(ell - p + 1) to the printed vector. For ell at least C + 2 the distinct distances 1 and ell - C both give (C + 1) times ell. The second symbol totals also agree because the graph fixes the sum over both coordinates. Every graph automorphism fixes the unique degree-three center and preserves distance to it, so it cannot match the sole first symbols at these two distances. Consequently the printed vector fails to reconstruct at all sufficiently large ell for each fixed k. Dailly and Lehtilä receive credit for posing the question, and Trureturing receives prior-solution credit for the ordinary witness family.",
+  "source_digest": "2b52ac19a66b4492bb9015953564163307489bcebdd5a195ad82aa8de837d688",
+  "target_id": "proposition"
+}

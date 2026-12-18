@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an integer $k>1$ such that for every nonnegative integer $B$ there is an integer $\\ell>B$ for which the subdivided star $S_{1,k,\\ell}$ is reconstructable from its full subgraph composition multiset?",
+      "id": "unbounded-long-arm",
+      "lean_fragment": "  ∃ k : ℕ, 1 < k ∧ ∀ bound : ℕ, ∃ ell : ℕ, bound < ell ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $S_{1,k,\\ell}$ consists of a center attached to one endpoint of each of three disjoint paths on $1$, $k$, and $\\ell$ vertices.",
+      "id": "subdivided-star",
+      "lean_fragment": "  let Vertex (lengths : Fin 3 → ℕ) := Option (Σ arm : Fin 3, Fin (lengths arm))\n  let spider (lengths : Fin 3 → ℕ) : SimpleGraph (Vertex lengths) :=\n    { Adj := fun u v => match u, v with\n        | none, none => False\n        | none, some q => q.2.val = 0\n        | some p, none => p.2.val = 0\n        | some p, some q => p.1 = q.1 ∧\n            (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)\n      symm := by\n        constructor\n        intro u v h\n        cases u <;> cases v\n        · exact h\n        · exact h\n        · exact h\n        · exact ⟨h.1.symm, h.2.symm⟩\n      loopless := by\n        constructor\n        intro u h\n        obtain _ | ⟨a, j⟩ := u\n        · exact h\n        · change a = a ∧ (j.val + 1 = j.val ∨ j.val + 1 = j.val) at h\n          omega }\n  -- Each connected induced vertex set contributes one symbol-count vector.\n  let compositionMultiset {V Symbol : Type} [Fintype V]\n      (G : SimpleGraph V) (label : V → Symbol) : Multiset (Symbol → ℕ) := by\n    classical\n    exact (Finset.univ.filter (fun U : Finset V => (G.induce (U : Set V)).Connected)).val.map\n      (fun U symbol => U.sum (fun v => if label v = symbol then 1 else 0))\n  let lengths (k ell : ℕ) : Fin 3 → ℕ := ![1, k, ell]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such $\\ell$, reconstructability means that for every finite alphabet $\\Sigma$ with at least two symbols, any two vertex labelings $\\lambda_1,\\lambda_2$ of the fixed graph $G=S_{1,k,\\ell}$",
+      "id": "labeling-domain",
+      "lean_fragment": "    ∀ q : ℕ, 2 ≤ q → ∀ label₁ label₂ : Vertex (lengths k ell) → Fin q,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonempty vertex subset $U$ inducing a connected subgraph, form the vector whose $\\sigma$ coordinate is the number of vertices of $U$ labeled $\\sigma$. The full composition multiset contains one occurrence of this vector for each such $U$, including repeated occurrences of the same vector.",
+      "id": "full-composition-multiset",
+      "lean_fragment": "  let compositionMultiset {V Symbol : Type} [Fintype V]\n      (G : SimpleGraph V) (label : V → Symbol) : Multiset (Symbol → ℕ) := by\n    classical\n    exact (Finset.univ.filter (fun U : Finset V => (G.induce (U : Set V)).Connected)).val.map\n      (fun U symbol => U.sum (fun v => if label v = symbol then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any two vertex labelings $\\lambda_1,\\lambda_2$ of the fixed graph $G=S_{1,k,\\ell}$ with equal composition multisets admit a graph isomorphism $\\varphi\\colon G\\to G$ satisfying $\\lambda_1(v)=\\lambda_2(\\varphi(v))$ at every vertex $v$.",
+      "id": "label-preserving-isomorphism",
+      "lean_fragment": "    ∀ q : ℕ, 2 ≤ q → ∀ label₁ label₂ : Vertex (lengths k ell) → Fin q,\n      compositionMultiset (spider (lengths k ell)) label₁ =\n        compositionMultiset (spider (lengths k ell)) label₂ →\n      ∃ e : SimpleGraph.Iso (spider (lengths k ell)) (spider (lengths k ell)),\n        ∀ v, label₁ v = label₂ (e v)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d194bb4a8000d7b0788c5b21dca4f10520db019d",
+  "reading": {
+    "en": {
+      "contribution": "The statement asks whether one fixed second arm length greater than one admits reconstructable third arm lengths beyond every bound. It counts each connected induced vertex set once, preserves repeated compositions, and identifies labelings only when a graph isomorphism preserves every label.",
+      "credit": "Antoine Dailly and Tuomo Lehtilä posed the question. Trureturing proved that the full multiset determines each vertex label when the second arm has length four and the third has length seven plus any nonnegative multiple of twenty. The equality of labelings gives the required identity isomorphism.",
+      "motivation": "A connected piece of a labeled tree reveals how many times each symbol occurs in it. Dailly and Lehtilä asked whether these counts across all connected pieces can recover labels on a subdivided star even when one arm can grow arbitrarily long.",
+      "statement": "Does there exist an integer $k>1$ such that for every nonnegative integer $B$ there is an integer $\\ell>B$ for which the subdivided star $S_{1,k,\\ell}$ is reconstructable from its full subgraph composition multiset?\n\nFor each such $\\ell$, reconstructability means that for every finite alphabet $\\Sigma$ with at least two symbols, any two vertex labelings $\\lambda_1,\\lambda_2$ of the fixed graph $G=S_{1,k,\\ell}$ with equal composition multisets admit a graph isomorphism $\\varphi\\colon G\\to G$ satisfying $\\lambda_1(v)=\\lambda_2(\\varphi(v))$ at every vertex $v$.",
+      "title": "Reconstructing subdivided stars with one arbitrarily long arm from composition multisets"
+    },
+    "zh": {
+      "contribution": "命题询问能否固定一条长度大于一的第二臂，并在任意给定上界之外找到可重构的第三臂长度。它对每个连通诱导顶点集计数一次，保留相同组成的重复次数，并要求图同构保持每个顶点的标记。",
+      "credit": "Antoine Dailly 和 Tuomo Lehtilä 提出了这个问题。Trureturing 证明，当第二条臂长为四、第三条臂长为七加二十的任意非负整数倍时，完整的组成多重集确定每个顶点的标记。两个标记函数相等，因此恒等同构满足所需条件。",
+      "motivation": "一棵带顶点标记的树中，每个连通部分都能提供各符号的出现次数。Dailly 和 Lehtilä 提问，当细分星的一条臂可以任意长时，能否用所有这些计数恢复顶点的标记。",
+      "statement": "是否存在一个整数 $k>1$，使得对每个非负整数 $B$，都有某个整数 $\\ell>B$，令细分星 $S_{1,k,\\ell}$ 可由其完整的子图组成多重集重构？\n\n对每个这样的 $\\ell$，可重构的含义如下。对任意至少含两个符号的有限字母表 $\\Sigma$，若固定图 $G=S_{1,k,\\ell}$ 的两个顶点标记 $\\lambda_1,\\lambda_2$ 具有相同的组成多重集，则存在图同构 $\\varphi\\colon G\\to G$，使得每个顶点 $v$ 都满足 $\\lambda_1(v)=\\lambda_2(\\varphi(v))$。",
+      "title": "具有任意长臂的细分星能否由组成多重集重构"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-001125-3257-SubdividedStarReconstructionWithAnArbitrarilyLongArm",
+  "review_scope": {
+    "boundary_cases": "The bound can be zero and its inequality is strict. Both k and ell are positive in the admitted graph, and k is at least two. The target allows equal arm lengths when the inequalities permit them. A two-symbol alphabet is included, symbols may be unused, and singleton vertex sets and the whole graph contribute to the multiset.",
+    "correspondence": {
+      "conclusion": "There is a graph automorphism of that fixed subdivided star carrying each vertex with its label in the first labeling to a vertex with the same label in the second labeling.",
+      "correspondence": "The natural quantifiers express the admissible integer lengths and bounds. The option of a finite tagged arm index realizes the center and the three disjoint arms. Fin q represents any alphabet of q symbols by a common bijection. Filtering the finite powerset by induced connectivity and mapping without deduplication gives Definition 1. Definition 2 in equality-implies-isomorphism form gives the last two lines of the target.",
+      "definitions": "Definition 1 on page 3 gives one symbol-count vector per connected induced vertex set in the full multiset. Definition 2 on page 3 compares labelings of the same underlying graph up to labeled graph isomorphism. Section 1.3 on page 4 counts arm lengths by the vertices in the attached paths.",
+      "hypotheses": "Choose a natural k greater than one. For every natural bound, choose a larger natural ell. For each such graph take any common finite alphabet of size at least two and any two total vertex labelings with equal full composition multisets.",
+      "reviewer": "site-review-0H4ToLSlrTSabAevAOIXNh2vEI6r-qB85XDF2pEfIGg",
+      "scope": "The admitted question is the ordinary full-multiset reading of Section 6 with one fixed k and an unbounded set of successful ell. The parenthetical sum question is independent. Definition 1 prints a single vector summed over sizes, whereas the proof of Theorem 21 uses the individually indexed size vectors.",
+      "source_statement": "Page 28, Section 6, of Dailly and Lehtilä's arXiv version one asks whether another subdivided star with arms of lengths one, k and ell for k greater than one is reconstructable when ell can be large. The frozen README makes the ordinary reading precise by asking for one fixed k with successful ell beyond every bound."
+    },
+    "dependencies": "The source comparison uses Section 6, Definitions 1 and 2, Section 1.3, and the proof of Theorem 21 in arXiv:2504.00169v1. The registered prior solution is Trureturing revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d, LiteralSum.lean lines 124–170 for the full multiset and injectivity. The frozen Lean proposition defines its own graph and observation using Mathlib and has no dependency on that prior solution.",
+    "domains": "The underlying graph is a finite simple tree on one center and three arms. The vertex domain is the option of the disjoint union of the three finite arm position sets. Each label is an element of a common alphabet Fin q, and each composition is a natural count for every alphabet symbol.",
+    "nonvacuity": "The graphs have three nonempty arms. Every allowed alphabet has total labelings, and equal labelings meet the multiset premise. For the substantive existence claim the prior solution takes k equal to four and, for any bound B, takes m equal to B and ell equal to 20m + 7. Pinned upstream injectivity yields equality of labels on that graph and hence the identity isomorphism.",
+    "preparer": "site-publication-d194bb4a8000d7b0788c5b21dca4f10520db019d",
+    "reviewer": "site-review-0H4ToLSlrTSabAevAOIXNh2vEI6r-qB85XDF2pEfIGg",
+    "source_sha256": "2b52ac19a66b4492bb9015953564163307489bcebdd5a195ad82aa8de837d688",
+    "target_digest": "779a5c271e62aad268ca8e2ed2534b1700f5acb5605f999d6963716086ab6644"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antoine Dailly",
+      "Tuomo Lehtilä"
+    ],
+    "locator": "Reconstructing graphs with subgraph compositions, arXiv 2504.00169v1, Section 6, p. 28, ordinary reconstruction part of the question about subdivided stars. See Definitions 1 and 2 and Section 1.3.",
+    "path": "README.md",
+    "prior_credit": "Dailly and Lehtilä posed the question. Trureturing proves pointwise uniqueness from the composition multiset when the second arm has length four and the third has length seven plus any nonnegative multiple of twenty. The identity graph isomorphism then preserves the two labelings.",
+    "revision": "d194bb4a8000d7b0788c5b21dca4f10520db019d",
+    "sha256": "2b52ac19a66b4492bb9015953564163307489bcebdd5a195ad82aa8de837d688"
+  },
+  "source_digest": "2b52ac19a66b4492bb9015953564163307489bcebdd5a195ad82aa8de837d688",
+  "sources": {
+    "README.md": {
+      "sha256": "2b52ac19a66b4492bb9015953564163307489bcebdd5a195ad82aa8de837d688"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Data.Fintype.Option\nimport Mathlib.Data.Fintype.Powerset\nimport Mathlib.Data.Fintype.Sigma\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\n/-- The ordinary reconstruction question of Dailly and Lehtilä, §6, p. 28. -/\ndef wishpool_target_prop : Prop :=\n  -- The center is `none`. Each arm is indexed by distance from the center minus one.\n  let Vertex (lengths : Fin 3 → ℕ) := Option (Σ arm : Fin 3, Fin (lengths arm))\n  let spider (lengths : Fin 3 → ℕ) : SimpleGraph (Vertex lengths) :=\n    { Adj := fun u v => match u, v with\n        | none, none => False\n        | none, some q => q.2.val = 0\n        | some p, none => p.2.val = 0\n        | some p, some q => p.1 = q.1 ∧\n            (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val)\n      symm := by\n        constructor\n        intro u v h\n        cases u <;> cases v\n        · exact h\n        · exact h\n        · exact h\n        · exact ⟨h.1.symm, h.2.symm⟩\n      loopless := by\n        constructor\n        intro u h\n        obtain _ | ⟨a, j⟩ := u\n        · exact h\n        · change a = a ∧ (j.val + 1 = j.val ∨ j.val + 1 = j.val) at h\n          omega }\n  -- Each connected induced vertex set contributes one symbol-count vector.\n  let compositionMultiset {V Symbol : Type} [Fintype V]\n      (G : SimpleGraph V) (label : V → Symbol) : Multiset (Symbol → ℕ) := by\n    classical\n    exact (Finset.univ.filter (fun U : Finset V => (G.induce (U : Set V)).Connected)).val.map\n      (fun U symbol => U.sum (fun v => if label v = symbol then 1 else 0))\n  let lengths (k ell : ℕ) : Fin 3 → ℕ := ![1, k, ell]\n  ∃ k : ℕ, 1 < k ∧ ∀ bound : ℕ, ∃ ell : ℕ, bound < ell ∧\n    ∀ q : ℕ, 2 ≤ q → ∀ label₁ label₂ : Vertex (lengths k ell) → Fin q,\n      compositionMultiset (spider (lengths k ell)) label₁ =\n        compositionMultiset (spider (lengths k ell)) label₂ →\n      ∃ e : SimpleGraph.Iso (spider (lengths k ell)) (spider (lengths k ell)),\n        ∀ v, label₁ v = label₂ (e v)\n",
+    "state": "preparing",
+    "target_digest": "779a5c271e62aad268ca8e2ed2534b1700f5acb5605f999d6963716086ab6644"
+  },
+  "target_id": "proposition"
+}
